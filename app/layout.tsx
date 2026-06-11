@@ -1,12 +1,19 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import { Analytics } from "@vercel/analytics/next"
+import { Sora, Manrope, JetBrains_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import './styles/globals.css';
-import data from '../public/data.json';
+import AuroraBackground from './components/AuroraBackground';
+import ChatWidget from './components/chat/ChatWidget';
+import { validatedData } from './lib/data';
 
-const inter = Inter({ subsets: ['latin'] });
+const sora = Sora({ subsets: ['latin'], variable: '--font-sora' });
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' });
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+});
 
-const { name, urls } = data;
+const { name, urls } = validatedData;
 export const metadata: Metadata = {
   title: `${name}'s Portfolio`,
   description: `${name}'s Portfolio Website`,
@@ -22,8 +29,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang='en'>
-      <body className={inter.className}>
+      <body
+        className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable} font-body antialiased`}
+      >
+        <AuroraBackground />
         {children}
+        <ChatWidget />
         <Analytics />
       </body>
     </html>
