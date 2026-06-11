@@ -7,295 +7,429 @@
         "profilePic": "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/profile-pic.jpg",
         "resume": "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/rashaun-warner-resume.pdf"
     },
-    "aboutMeData": ["Hello World! I'm a Full-Stack Developer with a frontend focus and a passion for creating fast, scalable web and mobile apps. I transitioned from a career in health and fitness to software development after teaching myself to code, then graduating from Fullstack Academy's Software Engineering Immersive Bootcamp.", 
-    "I started my tech career as a Software Engineer Apprentice at 84.51° with a mentor from Launch Scout, working on Kroger's precision marketing platform. At Kinetic Vision, I led full-stack projects and managed co-ops. At iFIT, I contributed to a mobile and embedded app with 6+ million users by developing new features, optimizing performance, and fixing critical bugs. Most recently at Deep Sentinel, I engineered new full-stack features for web and mobile applications and optimized development workflows and test coverage. Currently, I work as a Software Developer - AI Trainer at DataAnnotation.tech, designing prompts, writing and testing code, and evaluating AI-generated responses to help improve the quality and accuracy of coding models."],
+    "aboutMeData": [
+        "Hello World! I'm a Software Engineer who builds fast, scalable web and mobile apps — and lately, AI-powered products. After teaching myself to code and transitioning from a career in health and fitness, I graduated from Fullstack Academy's Software Engineering Immersive and never looked back.",
+        "I started my tech career as a Software Engineer Apprentice at 84.51° with a mentor from Launch Scout, working on Kroger's precision marketing platform. At Kinetic Vision, I led full-stack projects and managed co-ops. At iFIT, I contributed to a mobile and embedded app with 6+ million users by developing new features, optimizing performance, and fixing critical bugs. Most recently at Deep Sentinel, I engineered new full-stack features for web and mobile applications and optimized development workflows and test coverage. Currently, I work as a Software Developer - AI Trainer at DataAnnotation.tech, designing prompts, writing and testing code, and evaluating AI-generated responses to help improve the quality and accuracy of coding models."
+    ],
     "experienceData": [
-      {
-        "id": 1,
-        "company": "Deep Sentinel",
-        "jobTitle": "Software Engineer",
-        "location": "Cincinnati, OH / Remote",
-        "description": "I engineered new features and maintained full-stack applications using React, React Native, and Flask microservices. I optimized the local development environment and containerized workflows with Docker and MySQL, significantly improving developer productivity. Additionally, I enhanced system reliability by scaling automated test coverage, implementing rigorous data validation, and resolving critical production bugs to ensure a seamless user experience.",
-        "date": "2025 — 2026",
-        "tools": [
-          "Python",
-          "JavaScript",
-          "TypeScript",
-          "MySQL",
-          "React",
-          "React Native",
-          "Flask",
-          "Node.js",
-          "Docker",
-          "GitHub Actions",
-          "GCP"
-        ]
-      },
-      {
-        "id": 2,
-        "company": "DataAnnotations / Outlier.ai",
-        "jobTitle": "Software Developer - AI Trainer",
-        "location": "Cincinnati, OH / Remote",
-        "description": "I train AI models by evaluating the quality of their responses and refining them to meet ideal standards. This involves analyzing model outputs for correctness, clarity, verbosity, formatting, and alignment with prompt instructions. I also provide detailed feedback and make precise edits to both text and code to enhance performance. My role spans a variety of projects, but the core workflow remains consistent: creating or reviewing prompts, assessing AI-generated responses, and ensuring they adhere to standards of correctness, verbosity, formatting, alignment with instructions, and more.",
-        "date": "2024 — Present",
-        "tools": [
-          "Python",
-          "JavaScript",
-          "TypeScript",
-          "SQL",
-          "React",
-          "Next.js",
-          "Node.js",
-          "Express.js",
-          "Django",
-          "NumPy",
-          "Pandas"
-        ]
-      },
-      {
-        "id": 3,
-        "company": "Codementor.io",
-        "jobTitle": "Software Engineer and Mentor",
-        "location": "Cincinnati, OH / Remote",
-        "description": "Clients schedule mentoring sessions with me for expert guidance in software development. Provide code reviews, write code for various projects, and debug issues.",
-        "date": "2023 — 2025",
-        "tools": [
-          "TypeScript",
-          "JavaScript",
-          "Python",
-          "React",
-          "Data Structures",
-          "Algorithms",
-          "AWS",
-          "Web Development"
-        ]
-      },
-      {
-        "id": 4,
-        "company": "iFIT",
-        "jobTitle": "Software Engineer",
-        "location": "Cincinnati, OH / Remote",
-        "description": "iFIT is a consumer facing application with around 6 million users globally. I have created new features, fixed bugs, tested features, monitored errors, refactored code, and implemented microservices to create Webviews that are displayed in mobile devices and embedded fitness machines. We used TypeScript, AWS, Lambda Serverless, S3, REST, React, Redux, and Node. Worked on high visibility sections of the app, such as the home screen, pre and post workout screens. Collaborated with other teams and helped teammates learn different repos that I had the most experience on.",
-        "date": "2020 — 2022",
-        "tools": [
-          "React",
-          "Node.js",
-          "Express.js",
-          "Postgres",
-          "TypeScript",
-          "AWS Lambda",
-          "AWS S3",
-          "React Query",
-          "Redux",
-          "AWS CloudWatch",
-          "AWS API Gateway"
-        ]
-      },
-      {
-        "id": 5,
-        "company": "Kinetic Vision",
-        "jobTitle": "Full Stack Web Developer",
-        "location": "Cincinnati, OH",
-        "description": "After my apprenticeship, I worked as a Fullstack Web Developer at Kinetic Vision for 13 months. I started off working closely with and learning from the lead developer, and eventually began leading my own projects with co-ops. At this company, I help plan and develop projects from beginning to end. This includes scoping, estimates, feature design, development, bug fixes, code reviews, documentation, and deployment. I also meet with clients to review features and discuss next steps. In addition, I helped mentor co-ops and other developers improve their skills and share knowledge about different projects.",
-        "date": "2019 — 2020",
-        "tools": [
-          "React",
-          "Redux",
-          "JavaScript",
-          "TypeScript",
-          "Python",
-          "RESTful APIs",
-          "GraphQL",
-          "Node.js",
-          "Tornado",
-          "Django",
-          "Flask",
-          "PostgreSQL",
-          "MongoDB",
-          "Server Management",
-          "Deployments",
-          "Docker",
-          "PyQt",
-          "MacOS",
-          "SQL",
-          "NoSQL",
-          "Linux",
-          "Windows",
-          "Agile",
-          "Git",
-          "Code Reviews",
-          "Mentoring"
-        ]
-      },
-      {
-        "id": 6,
-        "company": "84.51",
-        "jobTitle": "Developer Apprentice",
-        "location": "Cincinnati, OH",
-        "description": "After my bootcamp, I did an apprenticeship at 84.51 for about 7 months. I learned a variety of new skills on the job such as Java, Spring Boot, Angular to name a few. I was developing enterprise level, production code while pair programming or working solo. I had a mentor from a company called Launch Scout (formerly named Gaslight) who helped me get up to speed on new languages, frameworks, paradigms, best practices, and more so that I can begin my career on the right foot. The apprenticeship also included book clubs, algorithm challenges, and side projects.",
-        "date": "2018 — 2019",
-        "tools": [
-          "TypeScript",
-          "Java",
-          "Angular",
-          "Spring",
-          "Spring Boot",
-          "OracleDB",
-          "Data Structures",
-          "Algorithms",
-          "RabbitMQ",
-          "Agile",
-          "Git",
-          "Code Reviews"
-        ]
-      }
+        {
+            "id": 1,
+            "company": "Deep Sentinel",
+            "jobTitle": "Software Engineer",
+            "location": "Cincinnati, OH / Remote",
+            "description": "I engineered new features and maintained full-stack applications using React, React Native, and Flask microservices. I optimized the local development environment and containerized workflows with Docker and MySQL, significantly improving developer productivity. Additionally, I enhanced system reliability by scaling automated test coverage, implementing rigorous data validation, and resolving critical production bugs to ensure a seamless user experience.",
+            "date": "2025 — 2026",
+            "tools": [
+                "Python",
+                "JavaScript",
+                "TypeScript",
+                "MySQL",
+                "React",
+                "React Native",
+                "Flask",
+                "Node.js",
+                "Docker",
+                "GitHub Actions",
+                "GCP"
+            ]
+        },
+        {
+            "id": 2,
+            "company": "DataAnnotations / Outlier.ai",
+            "jobTitle": "Software Developer - AI Trainer",
+            "location": "Cincinnati, OH / Remote",
+            "description": "I train AI models by evaluating the quality of their responses and refining them to meet ideal standards. This involves analyzing model outputs for correctness, clarity, verbosity, formatting, and alignment with prompt instructions. I also provide detailed feedback and make precise edits to both text and code to enhance performance. My role spans a variety of projects, but the core workflow remains consistent: creating or reviewing prompts, assessing AI-generated responses, and ensuring they adhere to standards of correctness, verbosity, formatting, alignment with instructions, and more.",
+            "date": "2024 — Present",
+            "tools": [
+                "Python",
+                "JavaScript",
+                "TypeScript",
+                "SQL",
+                "React",
+                "Next.js",
+                "Node.js",
+                "Express.js",
+                "Django",
+                "NumPy",
+                "Pandas"
+            ]
+        },
+        {
+            "id": 3,
+            "company": "Codementor.io",
+            "jobTitle": "Software Engineer and Mentor",
+            "location": "Cincinnati, OH / Remote",
+            "description": "Clients schedule mentoring sessions with me for expert guidance in software development. Provide code reviews, write code for various projects, and debug issues.",
+            "date": "2023 — 2025",
+            "tools": [
+                "TypeScript",
+                "JavaScript",
+                "Python",
+                "React",
+                "Data Structures",
+                "Algorithms",
+                "AWS",
+                "Web Development"
+            ]
+        },
+        {
+            "id": 4,
+            "company": "iFIT",
+            "jobTitle": "Software Engineer",
+            "location": "Cincinnati, OH / Remote",
+            "description": "iFIT is a consumer facing application with around 6 million users globally. I have created new features, fixed bugs, tested features, monitored errors, refactored code, and implemented microservices to create Webviews that are displayed in mobile devices and embedded fitness machines. We used TypeScript, AWS, Lambda Serverless, S3, REST, React, Redux, and Node. Worked on high visibility sections of the app, such as the home screen, pre and post workout screens. Collaborated with other teams and helped teammates learn different repos that I had the most experience on.",
+            "date": "2020 — 2022",
+            "tools": [
+                "React",
+                "Node.js",
+                "Express.js",
+                "Postgres",
+                "TypeScript",
+                "AWS Lambda",
+                "AWS S3",
+                "React Query",
+                "Redux",
+                "AWS CloudWatch",
+                "AWS API Gateway"
+            ]
+        },
+        {
+            "id": 5,
+            "company": "Kinetic Vision",
+            "jobTitle": "Full Stack Web Developer",
+            "location": "Cincinnati, OH",
+            "description": "After my apprenticeship, I worked as a Fullstack Web Developer at Kinetic Vision for 13 months. I started off working closely with and learning from the lead developer, and eventually began leading my own projects with co-ops. At this company, I help plan and develop projects from beginning to end. This includes scoping, estimates, feature design, development, bug fixes, code reviews, documentation, and deployment. I also meet with clients to review features and discuss next steps. In addition, I helped mentor co-ops and other developers improve their skills and share knowledge about different projects.",
+            "date": "2019 — 2020",
+            "tools": [
+                "React",
+                "Redux",
+                "JavaScript",
+                "TypeScript",
+                "Python",
+                "RESTful APIs",
+                "GraphQL",
+                "Node.js",
+                "Tornado",
+                "Django",
+                "Flask",
+                "PostgreSQL",
+                "MongoDB",
+                "Server Management",
+                "Deployments",
+                "Docker",
+                "PyQt",
+                "MacOS",
+                "SQL",
+                "NoSQL",
+                "Linux",
+                "Windows",
+                "Agile",
+                "Git",
+                "Code Reviews",
+                "Mentoring"
+            ]
+        },
+        {
+            "id": 6,
+            "company": "84.51",
+            "jobTitle": "Developer Apprentice",
+            "location": "Cincinnati, OH",
+            "description": "After my bootcamp, I did an apprenticeship at 84.51 for about 7 months. I learned a variety of new skills on the job such as Java, Spring Boot, Angular to name a few. I was developing enterprise level, production code while pair programming or working solo. I had a mentor from a company called Launch Scout (formerly named Gaslight) who helped me get up to speed on new languages, frameworks, paradigms, best practices, and more so that I can begin my career on the right foot. The apprenticeship also included book clubs, algorithm challenges, and side projects.",
+            "date": "2018 — 2019",
+            "tools": [
+                "TypeScript",
+                "Java",
+                "Angular",
+                "Spring",
+                "Spring Boot",
+                "OracleDB",
+                "Data Structures",
+                "Algorithms",
+                "RabbitMQ",
+                "Agile",
+                "Git",
+                "Code Reviews"
+            ]
+        }
     ],
     "projectsData": [
-      {
-        "id": 5,
-        "title": "Preferences Game",
-        "description": "Preferences is a mobile-friendly, multiplayer party game played with a group of people on a single device or online with websockets. The goal is to achieve the highest score possible by accurately predicting the target player's preferences for a set of cards. Points are deducted depending on how far off your or your group's guess is to the target player's order of preferences. I came up with the rules and designed the game myself. The frontend was built with React and the backend was built with Node.js and Express.js for you to run locally. The production game is pointed at an AWS AppSync implementation. This project is actively in development.",
-        "technologies": ["React", "TypeScript", "Node.js", "Express.js", "Socket.io", "Render", "TailwindCSS"],
-        "github": ["https://github.com/rawarne2/preferences-game"],
-        "images": [
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/preferences-1.png",
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/preferences-2.png",
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/preferences-3.png"
-        ],
-        "link": "https://rashaungames.com"
-      },
-      {
-        "id": 1,
-        "title": "Top 5 Dating App",
-        "description": "Dating app that limits how many people a user can stay matched with at a time to encourage more quality communication. Please do not use or share this project idea in any way. This project is semi-active. Click 'View' to see a screen recording of the project so far.",
-        "technologies": [
-          "TypeScript",
-          "Python",
-          "React Native",
-          "Django",
-          "Django Rest Framework",
-          "PostgreSQL",
-          "Expo",
-          "AWS S3",
-          "React Testing Library",
-          "Jest",
-          "Django Testing Framework",
-          "Django Rest Framework Simple JWT"
-        ],
-        "github": [
-          "https://github.com/rawarne2/top-five-frontend",
-          "https://github.com/rawarne2/top-five-backend"
-        ],
-        "images": [
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/top5-1.png",
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/top5-2.png",
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/top5-3.png"
-        ],
-        "link": "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/top5-screen-recording.mp4"
-      },
-      {
-        "id": 6,
-        "title": "Dynasty Dashboard",
-        "description": "This is a dashboard for my Sleeper dynasty football league. League data comes from the Sleeper public API, but since documentation is outdated, I reverse-engineered a few more API endpoints. Player rankings and values are web scraped from Keep Trade Cut using Python and BeautifulSoup. Data is cached to improve performance. This project is actively in development. Production deployment coming soon...",
-        "technologies": ["React", "TypeScript", "motion", "Material UI", "Python", "BeautifulSoup"],
-        "github": ["https://github.com/rawarne2/sleeper-dashboard"],
-        "images": [
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/dynasty-dashboard-1.png",
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/dynasty-dashboard-2.png",
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/dynasty-dashboard-3.png"
-        ],
-        "link": "https://sleeper-dashboard-xi.vercel.app/"
-      },
-      {
-        "id": 2,
-        "title": "NutriYum",
-        "description": "NutriYum is a mobile app built with React Native for iOS and Android. NutriYum keeps track of all the nutrients in what you eat so you don't have to, making your diet management as simple and easy as possible. You can take a picture of your food and the app will tell you the nutritional breakdown and save it to your profile. You can also search for foods and add them as well. Track your progress and see how you're doing over time. All you have to do is snap what you eat then bon appétit!",
-        "technologies": ["React Native", "Redux", "JavaScript", "Node.js", "Express.js", "PostgreSQL", "AWS S3", "IBM Watson", "Docker"],
-        "github": ["https://github.com/NutriYum"],
-        "images": [
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/nutri-yum-1.png",
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/nutri-yum-2.png",
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/nutri-yum-3.png"
-        ],
-        "link": "https://s3.us-east-2.amazonaws.com/rashaunwarner.com/NutriYum.mp4"
-      },
-      {
-        "id": 7,
-        "title": "Memory Game",
-        "description": "A memory sequence game where players recall and replicate patterns on a grid. Choose from three difficulty levels (Easy, Medium, Hard), each with increasing grid sizes and complexity. The game reveals a sequence of squares, adding one new square each round, and players must click them in the correct order. One mistake ends the game, with scores based on rounds completed and time taken. Features include a single-use hint, smooth animations, and a leaderboard to track your top scores.",
-        "technologies": ["React", "Ant Design", "TypeScript", "motion"],
-        "github": ["https://github.com/rawarne2/memory-game"],
-        "images": [
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/memory-game-1.png",
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/memory-game-2.png",
-          "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/memory-game-3.png"
-        ],
-        "link": "https://memory-game-rho-lemon.vercel.app/"
-      },
-      {
-        "id": 3,
-        "title": "LCA Properties, LLC",
-        "description": "Angular and Express.js website displaying information about my mom's rental properties and provides maintenance request form submissions through email. Desktop and mobile friendly. No longer in use after sale of buildings.",
-        "technologies": ["Angular", "Node.js", "Express.js"],
-        "github": ["https://github.com/rawarne2/lca-properties"],
-        "images": ["https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/lca.png"],
-        "link": "http://www.lcaresidentialproperties.com/"
-      },
-      {
-        "id": 4,
-        "title": "NBA Stats Search",
-        "description": "This application allows users to search for the major stats of NBA players from the 2023-24 season. It is made using React and Redux. Updates are needed after API became unavailable. Temporarily using static data that was web scraped with Python.",
-        "technologies": ["React", "Redux","Node.js", "Express.js"],
-        "github": ["https://github.com/rawarne2/nba-stats"],
-        "images": ["https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/nba-stats.png"],
-        "link": "https://nba-stats-search.s3.us-east-2.amazonaws.com/index.html"
-      }
+        {
+            "id": 6,
+            "title": "Dynasty Football Dashboard",
+            "description": "A full-stack analytics platform for dynasty fantasy football that fuses live Sleeper league data, real market values, and Gemini-powered insights into one dashboard.",
+            "technologies": [
+                "React",
+                "TypeScript",
+                "Python",
+                "PostgreSQL",
+                "Redis",
+                "Gemini AI"
+            ],
+            "github": [
+                "https://github.com/rawarne2/sleeper-dashboard"
+            ],
+            "images": [
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/dynasty-dashboard-1.png",
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/dynasty-dashboard-2.png",
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/dynasty-dashboard-3.png"
+            ],
+            "link": "https://sleeper-dashboard-xi.vercel.app/",
+            "deepDive": {
+                "toggleLabel": "View Architecture & Specs",
+                "metrics": [
+                    {
+                        "value": "230+",
+                        "label": "Automated tests"
+                    },
+                    {
+                        "value": "Redis",
+                        "label": "Caching layer"
+                    },
+                    {
+                        "value": "3+",
+                        "label": "ETL data sources"
+                    }
+                ],
+                "architecture": [
+                    "Multi-source ETL pipeline ingests Sleeper league data — including reverse-engineered, undocumented API endpoints — alongside player market values scraped from KeepTradeCut",
+                    "Python backend persists league and player data in PostgreSQL, with a Redis caching layer keeping dashboard loads fast even under heavy upstream data",
+                    "230+ automated tests across the React/TypeScript frontend and Python backend keep the ETL pipeline and UI reliable"
+                ],
+                "aiIntegration": "Google Gemini analyzes roster construction, player values, and league trends to generate trade suggestions and weekly insights — grounded in the dashboard's cached league data rather than raw model guesses."
+            }
+        },
+        {
+            "id": 5,
+            "title": "Preferences Game",
+            "description": "Preferences is a mobile-friendly, multiplayer party game played with a group of people on a single device or online with websockets. The goal is to achieve the highest score possible by accurately predicting the target player's preferences for a set of cards. Points are deducted depending on how far off your or your group's guess is to the target player's order of preferences. I came up with the rules and designed the game myself. The frontend was built with React and the backend was built with Node.js and Express.js for you to run locally. The production game is pointed at an AWS AppSync implementation. This project is actively in development.",
+            "technologies": [
+                "React",
+                "TypeScript",
+                "Node.js",
+                "Express.js",
+                "Socket.io",
+                "Render",
+                "TailwindCSS"
+            ],
+            "github": [
+                "https://github.com/rawarne2/preferences-game"
+            ],
+            "images": [
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/preferences-1.png",
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/preferences-2.png",
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/preferences-3.png"
+            ],
+            "link": "https://rashaungames.com"
+        },
+        {
+            "id": 1,
+            "title": "Top 5 Dating App",
+            "description": "Dating app that limits how many people a user can stay matched with at a time to encourage more quality communication. Please do not use or share this project idea in any way. This project is semi-active. Click 'View' to see a screen recording of the project so far.",
+            "technologies": [
+                "TypeScript",
+                "Python",
+                "React Native",
+                "Django",
+                "Django Rest Framework",
+                "PostgreSQL",
+                "Expo",
+                "AWS S3",
+                "React Testing Library",
+                "Jest",
+                "Django Testing Framework",
+                "Django Rest Framework Simple JWT"
+            ],
+            "github": [
+                "https://github.com/rawarne2/top-five-frontend",
+                "https://github.com/rawarne2/top-five-backend"
+            ],
+            "images": [
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/top5-1.png",
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/top5-2.png",
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/top5-3.png"
+            ],
+            "link": "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/top5-screen-recording.mp4"
+        },
+        {
+            "id": 2,
+            "title": "NutriYum",
+            "description": "NutriYum is a mobile app built with React Native for iOS and Android. NutriYum keeps track of all the nutrients in what you eat so you don't have to, making your diet management as simple and easy as possible. You can take a picture of your food and the app will tell you the nutritional breakdown and save it to your profile. You can also search for foods and add them as well. Track your progress and see how you're doing over time. All you have to do is snap what you eat then bon appétit!",
+            "technologies": [
+                "React Native",
+                "Redux",
+                "JavaScript",
+                "Node.js",
+                "Express.js",
+                "PostgreSQL",
+                "AWS S3",
+                "IBM Watson",
+                "Docker"
+            ],
+            "github": [
+                "https://github.com/NutriYum"
+            ],
+            "images": [
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/nutri-yum-1.png",
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/nutri-yum-2.png",
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/nutri-yum-3.png"
+            ],
+            "link": "https://s3.us-east-2.amazonaws.com/rashaunwarner.com/NutriYum.mp4"
+        },
+        {
+            "id": 7,
+            "title": "Memory Game",
+            "description": "A memory sequence game where players recall and replicate patterns on a grid. Choose from three difficulty levels (Easy, Medium, Hard), each with increasing grid sizes and complexity. The game reveals a sequence of squares, adding one new square each round, and players must click them in the correct order. One mistake ends the game, with scores based on rounds completed and time taken. Features include a single-use hint, smooth animations, and a leaderboard to track your top scores.",
+            "technologies": [
+                "React",
+                "Ant Design",
+                "TypeScript",
+                "motion"
+            ],
+            "github": [
+                "https://github.com/rawarne2/memory-game"
+            ],
+            "images": [
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/memory-game-1.png",
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/memory-game-2.png",
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/memory-game-3.png"
+            ],
+            "link": "https://memory-game-rho-lemon.vercel.app/"
+        },
+        {
+            "id": 3,
+            "title": "LCA Properties, LLC",
+            "description": "Angular and Express.js website displaying information about my mom's rental properties and provides maintenance request form submissions through email. Desktop and mobile friendly. No longer in use after sale of buildings.",
+            "technologies": [
+                "Angular",
+                "Node.js",
+                "Express.js"
+            ],
+            "github": [
+                "https://github.com/rawarne2/lca-properties"
+            ],
+            "images": [
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/lca.png"
+            ],
+            "link": "http://www.lcaresidentialproperties.com/"
+        },
+        {
+            "id": 4,
+            "title": "NBA Stats Search",
+            "description": "This application allows users to search for the major stats of NBA players from the 2023-24 season. It is made using React and Redux. Updates are needed after API became unavailable. Temporarily using static data that was web scraped with Python.",
+            "technologies": [
+                "React",
+                "Redux",
+                "Node.js",
+                "Express.js"
+            ],
+            "github": [
+                "https://github.com/rawarne2/nba-stats"
+            ],
+            "images": [
+                "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/nba-stats.png"
+            ],
+            "link": "https://nba-stats-search.s3.us-east-2.amazonaws.com/index.html"
+        }
     ],
     "blogsData": [
-      {
-        "id": 1,
-        "title": "New JavaScript Features from ECMAScript 2023 (ES14)",
-        "image": "image",
-        "overview": "The 14th edition of ECMAScript was released in June 2023 and introduced several new features in JavaScript. It includes the array methods toReversed, toSorted, toSpliced, with, findLast, and findLastIndex, as well as hashbang comments support (#!) and the use of Symbols as key in weak collections.",
-        "url": "https://medium.com/@Rashaunwarner/new-javascript-features-from-ecmascript-2023-es14-b1c2247bd965"
-      },
-      {
-        "id": 2,
-        "title": "Are You Accidentally Rounding Numbers in JavaScript???",
-        "image": "image",
-        "overview": "Learn how BigInt is used with large numbers to prevent unintentionally rounding.",
-        "url": "https://medium.com/@Rashaunwarner/are-you-accidentally-rounding-numbers-in-javascript-c3b90cb04697"
-      },
-      {
-        "id": 3,
-        "title": "New ES8 Features",
-        "image": "image",
-        "overview": "ECMAScript 2017 (ES8) was finalized in June 2017. This article will go over some of the main features that can make your code cleaner and easier to write. This explains how to use new Object and String methods, trailing commas in function parameters, and Async functions.",
-        "url": "https://medium.com/@Rashaunwarner/new-es8-features-f3d8b7b4fc8c"
-      }
+        {
+            "id": 1,
+            "title": "New JavaScript Features from ECMAScript 2023 (ES14)",
+            "image": "image",
+            "overview": "The 14th edition of ECMAScript was released in June 2023 and introduced several new features in JavaScript. It includes the array methods toReversed, toSorted, toSpliced, with, findLast, and findLastIndex, as well as hashbang comments support (#!) and the use of Symbols as key in weak collections.",
+            "url": "https://medium.com/@Rashaunwarner/new-javascript-features-from-ecmascript-2023-es14-b1c2247bd965"
+        },
+        {
+            "id": 2,
+            "title": "Are You Accidentally Rounding Numbers in JavaScript???",
+            "image": "image",
+            "overview": "Learn how BigInt is used with large numbers to prevent unintentionally rounding.",
+            "url": "https://medium.com/@Rashaunwarner/are-you-accidentally-rounding-numbers-in-javascript-c3b90cb04697"
+        },
+        {
+            "id": 3,
+            "title": "New ES8 Features",
+            "image": "image",
+            "overview": "ECMAScript 2017 (ES8) was finalized in June 2017. This article will go over some of the main features that can make your code cleaner and easier to write. This explains how to use new Object and String methods, trailing commas in function parameters, and Async functions.",
+            "url": "https://medium.com/@Rashaunwarner/new-es8-features-f3d8b7b4fc8c"
+        }
     ],
     "skillsData": {
-      "Frontend Development": [
-        "HTML", "CSS", "JavaScript", "TypeScript", "React", "React Native",
-        "Next.js", "Angular", "Redux", "Bootstrap", "TailwindCSS", "Material UI",
-        "Ant Design", "Responsive Design", "UI/UX Design", "React Query", "React Router"
-      ],
-      "Backend Development": [
-        "Python", "Java", "Django", "Express.js", "Node.js", "MongoDB", "PostgreSQL",
-        "SQL", "NoSQL", "RESTful APIs", "GraphQL", "NumPy", "Pandas", "Django Rest Framework", 
-        "Flask", "Tornado"
-      ],
-      "DevOps & Testing": [
-        "AWS", "Unit Testing", "Integration Testing", "End-to-End Testing", "Jest",
-        "Cypress", "React Testing Library", "React Native Testing Library", "pytest",
-        "pytest-django", "CI/CD", "Docker", "Jenkins", "Git", "Code Reviews", "AWS Lambda",
-        "AWS S3", "AWS CloudWatch", "AWS API Gateway", "AWS DynamoDB", "AWS Cognito", "AWS AppSync",
-        "AWS Lambda"
-      ],
-      "Core Skills": [
-        "Data Structures", "Algorithms", "Authentication", "Agile", "Scrum", "Git", "Code Reviews",
-        "Problem Solving", "Debugging", "Mentoring", "Teamwork", "Communication"
-      ]
+        "Frontend Development": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "TypeScript",
+            "React",
+            "React Native",
+            "Next.js",
+            "Angular",
+            "Redux",
+            "Bootstrap",
+            "TailwindCSS",
+            "Material UI",
+            "Ant Design",
+            "Responsive Design",
+            "UI/UX Design",
+            "React Query",
+            "React Router"
+        ],
+        "Backend Development": [
+            "Python",
+            "Java",
+            "Django",
+            "Express.js",
+            "Node.js",
+            "MongoDB",
+            "PostgreSQL",
+            "SQL",
+            "NoSQL",
+            "RESTful APIs",
+            "GraphQL",
+            "NumPy",
+            "Pandas",
+            "Django Rest Framework",
+            "Flask",
+            "Tornado"
+        ],
+        "DevOps & Testing": [
+            "AWS",
+            "Unit Testing",
+            "Integration Testing",
+            "End-to-End Testing",
+            "Jest",
+            "Cypress",
+            "React Testing Library",
+            "React Native Testing Library",
+            "pytest",
+            "pytest-django",
+            "CI/CD",
+            "Docker",
+            "Jenkins",
+            "Git",
+            "Code Reviews",
+            "AWS Lambda",
+            "AWS S3",
+            "AWS CloudWatch",
+            "AWS API Gateway",
+            "AWS DynamoDB",
+            "AWS Cognito",
+            "AWS AppSync",
+            "AWS Lambda"
+        ],
+        "Core Skills": [
+            "Data Structures",
+            "Algorithms",
+            "Authentication",
+            "Agile",
+            "Scrum",
+            "Git",
+            "Code Reviews",
+            "Problem Solving",
+            "Debugging",
+            "Mentoring",
+            "Teamwork",
+            "Communication"
+        ]
     }
-  }
-  
+}

@@ -1,10 +1,9 @@
 'use client';
 
 import React from 'react';
-import SectionCard from './SectionCard';
-import { SocialIcon } from 'react-social-icons';
-import data from '../../public/data.json';
-import { BlogType } from '../lib/schema';
+import { ArrowUpRight } from 'lucide-react';
+import SectionShell from './SectionShell';
+import { validatedData } from '../lib/data';
 
 export const Blogs = ({
   sectionRef,
@@ -12,38 +11,34 @@ export const Blogs = ({
   sectionRef: React.RefObject<HTMLDivElement>;
 }) => {
   return (
-    <div key={'blogs'} id={'blogs'} ref={sectionRef} className='section pt-6 scroll-mt-16'>
-      <SectionCard title='Blogs'>
-        <div>
-          {data?.blogsData.map((blog: BlogType) => (
-            <div
-              className='m-4 rounded-md p-8 bg-slate-100 text-black border-b-4 border-black shadow-md shadow-black/50 transition-all duration-300 hover:shadow-lg hover:shadow-black/60'
-              key={blog.id}
-            >
-              <span className='flex flex-row items-center mb-2 justify-between'>
-                <h3 className='text-wrap text-lg font-semibold w-3/4'>
-                  <a href={blog.url} target='_blank' className="transition-colors duration-200 hover:text-blue-700">
-                    {blog.title}
-                  </a>
-                </h3>
-                <button
-                  onClick={() => window.open(blog.url, '_blank')}
-                  className='p-2 m-1 active rounded-md flex hover:bg-blue-700 items-center justify-center transition-all duration-200 hover:shadow-md hover:shadow-black/50 hover:scale-105'
-                >
-                  {'Read Here'}
-                  <SocialIcon
-                    className='rounded-full border-[0.15rem] border-white ml-2'
-                    url={blog.url}
-                    title={blog.title}
-                    style={{ height: 32, width: 32 }}
-                  />
-                </button>
-              </span>
-              <p>{blog.overview}</p>
+    <SectionShell id='blogs' title='Blogs' sectionRef={sectionRef}>
+      <div className='flex flex-col gap-4'>
+        {validatedData.blogsData.map((blog) => (
+          <a
+            key={blog.id}
+            href={blog.url}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='group rounded-xl border border-blue-500/15 bg-blue-500/[0.06] p-5 transition-all duration-200 hover:border-blue-400/40 hover:bg-blue-500/10'
+          >
+            <div className='flex items-start justify-between gap-4'>
+              <h3 className='font-display text-lg font-semibold text-slate-100 transition-colors duration-200 group-hover:text-cyan-300'>
+                {blog.title}
+              </h3>
+              <ArrowUpRight
+                className='h-5 w-5 shrink-0 text-slate-500 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300'
+                aria-hidden
+              />
             </div>
-          ))}
-        </div>
-      </SectionCard>
-    </div>
+            <p className='mt-2 text-sm leading-relaxed text-slate-400'>
+              {blog.overview}
+            </p>
+            <p className='mt-3 font-mono text-xs text-cyan-400/80'>
+              Read on Medium
+            </p>
+          </a>
+        ))}
+      </div>
+    </SectionShell>
   );
 };

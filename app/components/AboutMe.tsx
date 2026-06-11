@@ -1,105 +1,106 @@
 'use client';
 
 import React from 'react';
-import SectionCard from './SectionCard';
 import Image from 'next/image';
-import data from '../../public/data.json';
-import { SocialIcon } from 'react-social-icons';
-import { IoMdDownload } from 'react-icons/io';
+import { Download, MapPin } from 'lucide-react';
+import { SiGithub, SiLinkedin, SiMedium } from 'react-icons/si';
+import SectionShell from './SectionShell';
+import { validatedData } from '../lib/data';
+
+const linkClass =
+  'inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-100 transition-all duration-200 hover:scale-105 hover:bg-blue-500/20';
+
 export default function AboutMe({
   sectionRef,
 }: {
   sectionRef: React.RefObject<HTMLDivElement>;
 }) {
-  const { urls } = data;
+  const { name, urls, aboutMeData } = validatedData;
 
   return (
-    <div
-      key={'about-me'}
-      id={'about-me'}
-      className='section scroll-mt-28'
-      ref={sectionRef}
-    >
-      <SectionCard title='About Me'>
-        <div className='md:grid md:grid-cols-5 bg-slate-100 text-black rounded-lg shadow-lg shadow-black/50 border-b-4 border-black overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-black/60'>
-          <div className='md:col-span-2 flex flex-col items-center justify-around p-8'>
-            <div className='flex flex-col items-center'>
+    <SectionShell id='about-me' title='About Me' sectionRef={sectionRef}>
+      <div className='flex flex-col items-center gap-10 md:flex-row md:items-start'>
+        <div className='flex shrink-0 flex-col items-center gap-4'>
+          {urls.profilePic && (
+            <div className='rounded-[20px] bg-gradient-to-br from-blue-500 via-sky-400 to-cyan-400 p-[2px] shadow-[0_0_40px_-8px_rgba(56,189,248,0.5)]'>
               <Image
                 unoptimized={true}
                 src={urls.profilePic}
-                alt='Profile Picture'
-                width={288}
-                height={288}
-                className='h-72 w-72 rounded-2xl object-cover border-b-4 border-black shadow-md shadow-black/50 transition-transform duration-300 hover:scale-[1.02]'
+                alt={`${name} profile picture`}
+                width={240}
+                height={240}
+                className='h-60 w-60 rounded-[18px] object-cover'
+                priority
               />
-              <h3 className='text-lg font-semibold text-center'>Full Stack Developer / Software Engineer</h3>
-              <h5 className='font-medium text-center'>Cincinnati, Ohio / Remote</h5>
             </div>
-            <h3 className='text-lg mt-2 md:mt-4 text-center'>Connect With Me!</h3>
-            <div className='flex flex-wrap justify-center gap-2'>
-              {urls.linkedin && (
-                <button
-                  onClick={() => window.open(urls.linkedin, '_blank')}
-                  className='active hover:bg-blue-700 font-medium rounded p-2 flex items-center justify-center bg-white border border-gray-300 shadow-sm shadow-black/30 transition-all duration-200 hover:shadow-md hover:shadow-black/50 hover:scale-105'
-                >
-                  {'LinkedIn'}
-                  <SocialIcon
-                    className='rounded-full ml-2'
-                    url={urls.linkedin}
-                    title='linkedin'
-                    style={{ height: 32, width: 32 }}
-                  />
-                </button>
-              )}
-              {urls.github && (
-                <button
-                  onClick={() => window.open(urls.github, '_blank')}
-                  className='active hover:bg-blue-700 font-medium rounded p-2 flex items-center justify-center bg-white border border-gray-300 shadow-sm shadow-black/30 transition-all duration-200 hover:shadow-md hover:shadow-black/50 hover:scale-105'
-                >
-                  {'GitHub'}
-                  <SocialIcon
-                    className='rounded-full ml-2'
-                    url={urls.github}
-                    title='github'
-                    style={{ height: 32, width: 32 }}
-                  />
-                </button>
-              )}
-              {urls.medium && (
-                <button
-                  onClick={() => window.open(urls.medium, '_blank')}
-                  className='active hover:bg-blue-700 font-medium rounded p-2 flex items-center justify-center bg-white border border-gray-300 shadow-sm shadow-black/30 transition-all duration-200 hover:shadow-md hover:shadow-black/50 hover:scale-105'
-                >
-                  {'Medium'}
-                  <SocialIcon
-                    className='rounded-full ml-2'
-                    url={urls.medium}
-                    title='medium'
-                    style={{ height: 32, width: 32 }}
-                  />
-                </button>
-              )}
-              <button className='active hover:bg-blue-700 font-medium rounded p-2 flex items-center justify-center bg-white border border-gray-300 shadow-sm shadow-black/30 transition-all duration-200 hover:shadow-md hover:shadow-black/50 hover:scale-105'>
-                <a
-                  download={'RashaunWarnerResume.pdf'}
-                  href={urls.resume}
-                  className='ml-2 flex items-center justify-center'
-                  target='_blank'
-                >
-                  {'Resume'}
-                  <IoMdDownload style={{ height: 28, width: 28 }} />
-                </a>
-              </button>
-            </div>
+          )}
+          <p className='flex items-center gap-1.5 text-sm text-slate-400'>
+            <MapPin className='h-4 w-4 text-cyan-400' aria-hidden />
+            Cincinnati, Ohio · Remote
+          </p>
+        </div>
+
+        <div className='flex flex-col gap-5'>
+          <div>
+            <p className='font-mono text-xs uppercase tracking-[0.25em] text-cyan-400'>
+              Software Engineer
+            </p>
+            <h3 className='mt-2 font-display text-3xl font-semibold sm:text-4xl'>
+              <span className='gradient-text'>{name}</span>
+            </h3>
           </div>
-          {/* About Me Text */}
-          <div className='md:col-span-3 text-base whitespace-pre-line indent-4 md:indent-8 p-8 md:pl-0 my-auto'>
-            {data?.aboutMeData.map((item, idx) => (
-              <p key={idx}>{item}</p>
+
+          <div className='space-y-4 leading-relaxed text-slate-300'>
+            {aboutMeData.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
             ))}
           </div>
+
+          <div className='mt-1 flex flex-wrap gap-3'>
+            <a
+              href={urls.github}
+              target='_blank'
+              rel='noopener noreferrer'
+              className={linkClass}
+            >
+              <SiGithub className='h-4 w-4' aria-hidden />
+              GitHub
+            </a>
+            <a
+              href={urls.linkedin}
+              target='_blank'
+              rel='noopener noreferrer'
+              className={linkClass}
+            >
+              <SiLinkedin className='h-4 w-4' aria-hidden />
+              LinkedIn
+            </a>
+            {urls.medium && (
+              <a
+                href={urls.medium}
+                target='_blank'
+                rel='noopener noreferrer'
+                className={linkClass}
+              >
+                <SiMedium className='h-4 w-4' aria-hidden />
+                Medium
+              </a>
+            )}
+            {urls.resume && (
+              <a
+                href={urls.resume}
+                target='_blank'
+                rel='noopener noreferrer'
+                download='RashaunWarnerResume.pdf'
+                className='inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_18px_-4px_rgba(34,211,238,0.7)] transition-transform duration-200 hover:scale-105'
+              >
+                <Download className='h-4 w-4' aria-hidden />
+                Resume
+              </a>
+            )}
+          </div>
         </div>
-      </SectionCard >
-    </div >
+      </div>
+    </SectionShell>
   );
 }

@@ -1,8 +1,19 @@
 import { z } from 'zod';
-import { StaticImageData } from 'next/image';
 
 const nonEmptyString = z.string().min(2, "String must be at least 2 characters");
 const urlString = z.string().url("Must be a valid URL").max(200, "URL must not exceed 200 characters");
+
+export const DeepDiveMetricSchema = z.object({
+    value: z.string().max(20, "Metric value must not exceed 20 characters"),
+    label: z.string().max(60, "Metric label must not exceed 60 characters"),
+});
+
+export const DeepDiveSchema = z.object({
+    toggleLabel: z.string().max(60, "Toggle label must not exceed 60 characters").default("View Architecture & Specs"),
+    metrics: z.array(DeepDiveMetricSchema).min(1).max(6),
+    architecture: z.array(z.string().max(300, "Architecture bullet must not exceed 300 characters")).min(1),
+    aiIntegration: z.string().max(1000, "AI integration must not exceed 1000 characters"),
+});
 
 export const ProjectSchema = z.object({
     id: z.number(),
@@ -13,12 +24,10 @@ export const ProjectSchema = z.object({
     github: z.array(urlString),
     preview: z.string().max(200, "Preview must not exceed 200 characters").optional(),
     link: urlString.optional(),
+    deepDive: DeepDiveSchema.optional(),
 });
 
 export const ExperienceSchema = z.object({
-    cardDetailedText: z.string().max(2000, "Card detailed text must not exceed 2000 characters").optional(),
-    cardSubtitle: z.string().max(100, "Card subtitle must not exceed 100 characters").optional(),
-    cardTitle: z.string().max(100, "Card title must not exceed 100 characters").optional(),
     date: nonEmptyString,
     id: z.number(),
     company: nonEmptyString,
@@ -67,6 +76,7 @@ export const SectionSchema = z.object({
 });
 
 // Derive TypeScript types from Zod schemas
+export type DeepDiveType = z.infer<typeof DeepDiveSchema>;
 export type ProjectType = z.infer<typeof ProjectSchema>;
 export type ExperienceType = z.infer<typeof ExperienceSchema>;
 export type BlogType = z.infer<typeof BlogSchema>;
@@ -77,9 +87,14 @@ export type DataType = z.infer<typeof DataSchema>;
 
 // Re-export the sections array
 export const sections: SectionType[] = [
-    { id: 'about-me', title: 'About Me' },
-    { id: 'projects', title: 'Projects' },
+    { id: 'about-me', title: 'About' },
     { id: 'experience', title: 'Experience' },
+    { id: 'projects', title: 'Projects' },
     { id: 'blogs', title: 'Blogs' },
-    { id: 'skills', title: 'My Skills' },
-]; 
+    { id: 'skills', title: 'Skills' },
+];
+
+// Nav links that point outside the single-page portfolio
+export const externalLinks = [
+    { title: 'Games 🎮', href: 'https://rashaungames.com' },
+] as const;

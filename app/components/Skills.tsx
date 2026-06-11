@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import SectionCard from './SectionCard';
+import SectionShell from './SectionShell';
+import TechPill from './TechPill';
 import { validatedData } from '../lib/data';
+import { cn } from '../lib/cn';
 
-// Use validated skills data
 const SKILL_CATEGORIES = validatedData.skillsData;
 
 export default function Skills({
@@ -15,43 +16,33 @@ export default function Skills({
   const [activeCategory, setActiveCategory] = useState('Frontend Development');
 
   return (
-    <div key={'skills'} id={'skills'} ref={sectionRef} className='section pt-6 scroll-mt-20'>
-      <SectionCard title='My Skills'>
-        <div className='rounded-md p-8 bg-slate-100 text-black border-b-4 border-black shadow-md shadow-black/50 transition-all duration-300 hover:shadow-lg hover:shadow-black/60'>
-          {/* Category Tabs */}
-          <div className='flex flex-wrap justify-center gap-2 mb-6'>
-            {Object.keys(SKILL_CATEGORIES).map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`px-4 py-2 rounded-md transition-all duration-200 shadow-sm shadow-black/30 hover:shadow-md hover:shadow-black/50 ${activeCategory === category
-                  ? 'primary-blue-bg transform hover:scale-105'
-                  : 'bg-white text-[rgb(var(--primary-blue))] hover:bg-blue-50 border border-[rgb(var(--primary-blue))] hover:scale-105'
-                  }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+    <SectionShell id='skills' title='Skills' sectionRef={sectionRef}>
+      <div className='mb-8 flex flex-wrap justify-center gap-2'>
+        {Object.keys(SKILL_CATEGORIES).map((category) => (
+          <button
+            key={category}
+            onClick={() => setActiveCategory(category)}
+            className={cn(
+              'rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 hover:scale-105',
+              activeCategory === category
+                ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-[0_0_18px_-4px_rgba(34,211,238,0.7)]'
+                : 'border border-blue-400/30 text-slate-300 hover:bg-blue-500/10 hover:text-white'
+            )}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
 
-          {/* Skills Grid */}
-          <div className='mb-4'>
-            <h4 className='font-semibold uppercase tracking-wider mb-2 text-gray-600'>{activeCategory}</h4>
-            <ul className='flex flex-wrap gap-1'>
-              {SKILL_CATEGORIES[activeCategory as keyof typeof SKILL_CATEGORIES].map(
-                (skill, index) => (
-                  <li
-                    key={`${skill}-${index}`}
-                    className='px-2 py-1 primary-blue-bg rounded-md transition-all duration-200 hover:bg-blue-700 hover:shadow-sm hover:shadow-black/40'
-                  >
-                    {skill}
-                  </li>
-                )
-              )}
-            </ul>
-          </div>
-        </div>
-      </SectionCard>
-    </div>
+      <ul className='flex flex-wrap justify-center gap-2'>
+        {SKILL_CATEGORIES[
+          activeCategory as keyof typeof SKILL_CATEGORIES
+        ].map((skill, index) => (
+          <li key={`${skill}-${index}`}>
+            <TechPill label={skill} size='md' />
+          </li>
+        ))}
+      </ul>
+    </SectionShell>
   );
 }
