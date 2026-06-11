@@ -3,7 +3,7 @@
     "urls": {
         "github": "https://github.com/rawarne2",
         "linkedin": "https://www.linkedin.com/in/rashaun-warner/",
-        "medium": "https://medium.com/@Rashaunwarner",
+        "medium": "https://medium.com/@RashaunW",
         "profilePic": "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/profile-pic.jpg",
         "resume": "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/rashaun-warner-resume.pdf"
     },
@@ -166,7 +166,7 @@
                 "Gemini AI"
             ],
             "github": [
-                "https://github.com/rawarne2/sleeper-dashboard"
+                "https://github.com/rawarne2/sleeper-dashboard", "https://github.com/rawarne2/sleeper-backend"
             ],
             "images": [
                 "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/dynasty-dashboard-1.png",
@@ -212,14 +212,14 @@
                 "TailwindCSS"
             ],
             "github": [
-                "https://github.com/rawarne2/preferences-game"
+                "https://github.com/rawarne2/rashaun-games","https://github.com/rawarne2/preferences-game-backend"
             ],
             "images": [
                 "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/preferences-1.png",
                 "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/preferences-2.png",
                 "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/preferences-3.png"
             ],
-            "link": "https://rashaungames.com"
+            "link": "https://rashaungames.com/preferences"
         },
         {
             "id": 1,
@@ -286,14 +286,14 @@
                 "motion"
             ],
             "github": [
-                "https://github.com/rawarne2/memory-game"
+                "https://github.com/rawarne2/rashaun-games"
             ],
             "images": [
                 "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/memory-game-1.png",
                 "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/memory-game-2.png",
                 "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/memory-game-3.png"
             ],
-            "link": "https://memory-game-rho-lemon.vercel.app/"
+            "link": "https://rashaungames.com/memory"
         },
         {
             "id": 3,
@@ -337,21 +337,21 @@
             "title": "New JavaScript Features from ECMAScript 2023 (ES14)",
             "image": "image",
             "overview": "The 14th edition of ECMAScript was released in June 2023 and introduced several new features in JavaScript. It includes the array methods toReversed, toSorted, toSpliced, with, findLast, and findLastIndex, as well as hashbang comments support (#!) and the use of Symbols as key in weak collections.",
-            "url": "https://medium.com/@Rashaunwarner/new-javascript-features-from-ecmascript-2023-es14-b1c2247bd965"
+            "url": "https://medium.com/@RashaunW/new-javascript-features-from-ecmascript-2023-es14-b1c2247bd965"
         },
         {
             "id": 2,
             "title": "Are You Accidentally Rounding Numbers in JavaScript???",
             "image": "image",
             "overview": "Learn how BigInt is used with large numbers to prevent unintentionally rounding.",
-            "url": "https://medium.com/@Rashaunwarner/are-you-accidentally-rounding-numbers-in-javascript-c3b90cb04697"
+            "url": "https://medium.com/@RashaunW/are-you-accidentally-rounding-numbers-in-javascript-c3b90cb04697"
         },
         {
             "id": 3,
             "title": "New ES8 Features",
             "image": "image",
             "overview": "ECMAScript 2017 (ES8) was finalized in June 2017. This article will go over some of the main features that can make your code cleaner and easier to write. This explains how to use new Object and String methods, trailing commas in function parameters, and Async functions.",
-            "url": "https://medium.com/@Rashaunwarner/new-es8-features-f3d8b7b4fc8c"
+            "url": "https://medium.com/@RashaunW/new-es8-features-f3d8b7b4fc8c"
         }
     ],
     "skillsData": {

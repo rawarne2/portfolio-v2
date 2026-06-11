@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { MessageCircle, X } from 'lucide-react';
+import { BotMessageSquare, X } from 'lucide-react';
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport } from 'ai';
 import ChatPanel from './ChatPanel';
@@ -48,12 +48,12 @@ export default function ChatWidget() {
             animate={{ opacity: 1, rotate: 0 }}
             exit={{ opacity: 0, rotate: 45 }}
             transition={{ duration: 0.15 }}
-            className='inline-flex'
+            className='inline-flex items-center justify-center'
           >
             {open ? (
               <X className='h-6 w-6' aria-hidden />
             ) : (
-              <MessageCircle className='h-6 w-6' aria-hidden />
+              <BotMessageSquare className='h-6 w-6' aria-hidden />
             )}
           </motion.span>
         </AnimatePresence>
