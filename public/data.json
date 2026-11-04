@@ -55,24 +55,6 @@
             ]
         },
         {
-            "id": 3,
-            "company": "Codementor.io",
-            "jobTitle": "Software Engineer and Mentor",
-            "location": "Cincinnati, OH / Remote",
-            "description": "Clients schedule mentoring sessions with me for expert guidance in software development. Provide code reviews, write code for various projects, and debug issues.",
-            "date": "2023 — 2025",
-            "tools": [
-                "TypeScript",
-                "JavaScript",
-                "Python",
-                "React",
-                "Data Structures",
-                "Algorithms",
-                "AWS",
-                "Web Development"
-            ]
-        },
-        {
             "id": 4,
             "company": "iFIT",
             "jobTitle": "Software Engineer",
@@ -166,7 +148,8 @@
                 "Gemini AI"
             ],
             "github": [
-                "https://github.com/rawarne2/sleeper-dashboard", "https://github.com/rawarne2/sleeper-backend"
+                "https://github.com/rawarne2/sleeper-dashboard",
+                "https://github.com/rawarne2/sleeper-backend"
             ],
             "images": [
                 "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/dynasty-dashboard-1.png",
@@ -191,11 +174,11 @@
                     }
                 ],
                 "architecture": [
-                    "Multi-source ETL pipeline ingests Sleeper league data — including reverse-engineered, undocumented API endpoints — alongside player market values scraped from KeepTradeCut",
+                    "Multi-source ETL pipeline ingests Sleeper league data, including reverse-engineered and undocumented API endpoints, alongside player market values scraped from KeepTradeCut",
                     "Python backend persists league and player data in PostgreSQL, with a Redis caching layer keeping dashboard loads fast even under heavy upstream data",
                     "230+ automated tests across the React/TypeScript frontend and Python backend keep the ETL pipeline and UI reliable"
                 ],
-                "aiIntegration": "Google Gemini analyzes roster construction, player values, and league trends to generate trade suggestions and weekly insights — grounded in the dashboard's cached league data rather than raw model guesses."
+                "aiIntegration": "Google Gemini analyzes roster construction, player values, and league trends to generate trade suggestions and weekly insights, grounded in the dashboard's cached league data rather than raw model guesses."
             }
         },
         {
@@ -212,7 +195,8 @@
                 "TailwindCSS"
             ],
             "github": [
-                "https://github.com/rawarne2/rashaun-games","https://github.com/rawarne2/preferences-game-backend"
+                "https://github.com/rawarne2/rashaun-games",
+                "https://github.com/rawarne2/preferences-game-backend"
             ],
             "images": [
                 "https://rashaun-warner-portfolio-v2.s3.us-east-2.amazonaws.com/preferences-1.png",
@@ -224,6 +208,7 @@
         {
             "id": 1,
             "title": "Top 5 Dating App",
+            "linkLabel": "View",
             "description": "Dating app that limits how many people a user can stay matched with at a time to encourage more quality communication. Please do not use or share this project idea in any way. This project is semi-active. Click 'View' to see a screen recording of the project so far.",
             "technologies": [
                 "TypeScript",

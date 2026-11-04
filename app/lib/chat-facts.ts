@@ -1,7 +1,7 @@
 // Extra facts for the AI assistant that don't belong in the publicly served
 // data.json. This file is only imported by the server-side chat route.
 export const extraFacts = [
-  "Rashaun has a dog named Nala. Nala is a 5-year-old Mini Australian Shepherd. She is friendly, playful, and loves playing frisbee and getting belly rubs.",
+  "Rashaun has a dog named Nala. Nala is a Mini Australian Shepherd. She is friendly, playful, and loves playing frisbee and getting belly rubs.",
   "Rashaun is an avid runner. He has completed 1 half marathon and 5 full marathons, with a personal best of 3:27:45. He also enjoys weightlifting and playing a variety of sports including basketball, pickleball, and sand volleyball.",
   "Rashaun built browser-based games you can play at RashaunGames.com, including Preferences, a real-time multiplayer party card game, along with Catchphrase and Memory.",
   "Rashaun is a huge sports fan. He grew up in the Chicago suburbs and now lives in Cincinnati, so his favorite teams include the Chicago Bears, White Sox, and Bulls, plus the Cincinnati Bengals, Reds, and FC Cincinnati.",
