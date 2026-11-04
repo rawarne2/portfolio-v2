@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Sora, Manrope, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import './styles/globals.css';
-import AuroraBackground from './components/AuroraBackground';
+import CursorField from './components/CursorField';
 import ChatWidget from './components/chat/ChatWidget';
 import { validatedData } from './lib/data';
 
@@ -32,7 +32,7 @@ export default function RootLayout({
       <body
         className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable} font-body antialiased`}
       >
-        <AuroraBackground />
+        <CursorField />
         {children}
         <ChatWidget />
         <Analytics />
