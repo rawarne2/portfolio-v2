@@ -1,14 +1,11 @@
 'use client';
 import React, { useEffect, useMemo, useState } from 'react';
-import AboutMe from './components/AboutMe';
-import { Blogs } from './components/Blogs';
-import Experience from './components/Experience';
 import Footer from './components/Footer';
 import NavBar from './components/NavBar';
-import { Projects } from './components/Projects';
-import Skills from './components/Skills';
+import { sectionComponents } from './components/sectionRegistry';
 import { sections } from './lib/schema';
 import { useRouter } from 'next/navigation';
+import { MotionConfig } from 'motion/react';
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<string>('about-me');
@@ -16,11 +13,14 @@ export default function Home() {
   // state created once, so reading it during render is safe
   const sectionRefs = useMemo(
     () =>
-      sections.reduce((acc, section) => {
-        acc[section.id] = React.createRef<HTMLDivElement>();
-        return acc;
-      }, {} as { [key: string]: React.RefObject<HTMLDivElement> }),
-    []
+      sections.reduce(
+        (acc, section) => {
+          acc[section.id] = React.createRef<HTMLDivElement>();
+          return acc;
+        },
+        {} as { [key: string]: React.RefObject<HTMLDivElement> },
+      ),
+    [],
   );
   const router = useRouter();
 
@@ -45,9 +45,11 @@ export default function Home() {
           });
         }
       },
-      // single low threshold: sections taller than the viewport never reach
-      // high intersection ratios, so 0.1 is the only value that fires reliably
-      { threshold: 0.1 }
+      // watch a band from below the nav + scroll-margin (100px) to
+      // mid-viewport: a section becomes active when it enters the band, so a
+      // short section isn't overridden by the next one peeking in, and after a
+      // nav click the previous section's last pixels don't steal it back
+      { rootMargin: '-100px 0px -50% 0px', threshold: 0 },
     );
     for (const section of Object.values(sectionRefs)) {
       observer.observe(section?.current as HTMLDivElement);
@@ -70,17 +72,22 @@ export default function Home() {
   };
 
   return (
-    <main className='mx-auto flex max-w-screen-lg flex-col items-center px-4 pt-24 sm:px-6'>
-      <NavBar
-        handleHeaderClick={handleHeaderClick}
-        activeSection={activeSection}
-      />
-      <AboutMe sectionRef={sectionRefs['about-me']} />
-      <Experience sectionRef={sectionRefs['experience']} />
-      <Projects sectionRef={sectionRefs['projects']} />
-      <Blogs sectionRef={sectionRefs['blogs']} />
-      <Skills sectionRef={sectionRefs['skills']} />
-      <Footer />
-    </main>
+    // reducedMotion='user': under prefers-reduced-motion, reveals drop their
+    // transform and keep only the opacity fade
+    <MotionConfig reducedMotion='user'>
+      <main className='mx-auto flex max-w-screen-lg flex-col items-center px-4 pt-16 sm:px-6'>
+        <NavBar
+          handleHeaderClick={handleHeaderClick}
+          activeSection={activeSection}
+        />
+        {sections.map((section) => {
+          const Section = sectionComponents[section.id];
+          return (
+            <Section key={section.id} sectionRef={sectionRefs[section.id]} />
+          );
+        })}
+        <Footer />
+      </main>
+    </MotionConfig>
   );
 }

@@ -24,6 +24,8 @@ export const ProjectSchema = z.object({
     github: z.array(urlString),
     preview: z.string().max(200, "Preview must not exceed 200 characters").optional(),
     link: urlString.optional(),
+    // button text for `link` (defaults to "Visit"), e.g. "View" for a demo recording
+    linkLabel: z.string().min(1).max(20).optional(),
     deepDive: DeepDiveSchema.optional(),
 });
 
@@ -85,14 +87,18 @@ export type SkillsType = z.infer<typeof SkillsSchema>;
 export type UrlsType = z.infer<typeof UrlsSchema>;
 export type DataType = z.infer<typeof DataSchema>;
 
-// Re-export the sections array
-export const sections: SectionType[] = [
+// Section order + IDs. This one array drives both the nav (desktop and
+// mobile) and the order sections render on the page (see
+// app/components/sectionRegistry.ts), so the two can't drift apart.
+export const sections = [
     { id: 'about-me', title: 'About' },
-    { id: 'experience', title: 'Experience' },
     { id: 'projects', title: 'Projects' },
+    { id: 'experience', title: 'Experience' },
     { id: 'blogs', title: 'Blogs' },
     { id: 'skills', title: 'Skills' },
-];
+] as const satisfies readonly SectionType[];
+
+export type SectionId = (typeof sections)[number]['id'];
 
 // Nav links that point outside the single-page portfolio
 export const externalLinks = [
