@@ -1,30 +1,43 @@
 import type { Config } from 'tailwindcss'
 
+const token = (name: string) => `rgb(var(--color-${name}) / <alpha-value>)`
+
 const config: Config = {
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
+      // Colors come from CSS variables in app/styles/globals.css (RGB
+      // channels, so opacity modifiers like `bg-ink/90` work). Never use raw
+      // hex in components.
       colors: {
-        aurora: {
-          base: '#02040A',
-          panel: 'rgba(2, 6, 23, 0.6)',
-          indigo: '#312E81',
-          cobalt: '#1D4ED8',
-          electric: '#3B82F6',
-          cyan: '#22D3EE',
+        ink: token('ink'),
+        surface: token('surface'),
+        raised: token('raised'),
+        hairline: token('hairline'),
+        subtle: token('subtle'),
+        muted: token('muted'),
+        fg: token('fg'),
+        cobalt: {
+          DEFAULT: token('cobalt'),
+          deep: token('cobalt-deep'),
+        },
+        navy: token('navy'),
+        link: {
+          DEFAULT: token('link'),
+          soft: token('link-soft'),
+        },
+        signal: {
+          DEFAULT: token('signal'),
+          hover: token('signal-hover'),
+          pressed: token('signal-pressed'),
         },
       },
       fontFamily: {
         display: ['var(--font-sora)', 'sans-serif'],
         body: ['var(--font-manrope)', 'sans-serif'],
         mono: ['var(--font-jetbrains)', 'monospace'],
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
       animation: {
         'fadeIn': 'fadeIn 0.8s ease-in-out',

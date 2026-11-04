@@ -26,22 +26,40 @@ describe('DeepDiveCard', () => {
     expect(screen.getByText('Dynasty Football Dashboard')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
       'href',
-      project.github[0]
+      project.github[0],
     );
-    expect(screen.getByRole('link', { name: /Live/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Visit/ })).toHaveAttribute(
       'href',
-      project.link
+      project.link,
     );
     expect(screen.getByText('Gemini AI')).toBeInTheDocument();
+  });
+
+  it('does not render the headline metric cards', () => {
+    render(<DeepDiveCard project={project} />);
+    expect(screen.queryByText('230+')).not.toBeInTheDocument();
+  });
+
+  it('uses the project linkLabel for the link button', () => {
+    render(<DeepDiveCard project={{ ...project, linkLabel: 'View' }} />);
+    expect(screen.getByRole('link', { name: /View/ })).toHaveAttribute(
+      'href',
+      project.link,
+    );
+    expect(
+      screen.queryByRole('link', { name: /Visit/ }),
+    ).not.toBeInTheDocument();
   });
 
   it('hides the deep-dive panel until toggled, then reveals specs', async () => {
     const user = userEvent.setup();
     render(<DeepDiveCard project={project} />);
 
-    expect(screen.queryByText('230+')).not.toBeInTheDocument();
     expect(
-      screen.queryByText('Gemini generates trade suggestions.')
+      screen.queryByText('Multi-source ETL pipeline'),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText('Gemini generates trade suggestions.'),
     ).not.toBeInTheDocument();
 
     const toggle = screen.getByRole('button', {
@@ -52,11 +70,9 @@ describe('DeepDiveCard', () => {
     await user.click(toggle);
 
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText('230+')).toBeInTheDocument();
-    expect(screen.getByText('Automated tests')).toBeInTheDocument();
     expect(screen.getByText('Multi-source ETL pipeline')).toBeInTheDocument();
     expect(
-      screen.getByText('Gemini generates trade suggestions.')
+      screen.getByText('Gemini generates trade suggestions.'),
     ).toBeInTheDocument();
   });
 });

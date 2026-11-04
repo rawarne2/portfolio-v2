@@ -48,7 +48,8 @@ describe('NavBar', () => {
     const [experienceLink] = screen.getAllByRole('link', {
       name: 'Experience',
     });
-    expect(experienceLink.className).toContain('text-cyan-300');
+    expect(experienceLink.className).toContain('text-link');
+    expect(experienceLink).toHaveAttribute('aria-current', 'true');
   });
 
   it('toggles the mobile menu', async () => {

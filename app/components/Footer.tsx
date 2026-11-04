@@ -5,13 +5,13 @@ import { SiGithub, SiLinkedin, SiMedium } from 'react-icons/si';
 import { validatedData } from '../lib/data';
 
 const iconLinkClass =
-  'inline-flex h-10 w-10 items-center justify-center rounded-full border border-blue-400/25 bg-blue-500/10 text-slate-300 transition-all duration-200 hover:scale-110 hover:bg-blue-500/20 hover:text-cyan-300';
+  'btn-outline h-10 w-10 justify-center p-0 text-fg/85';
 
 export default function Footer() {
   const { name, urls } = validatedData;
 
   return (
-    <footer className='mt-16 flex w-full flex-col items-center gap-4 border-t border-blue-500/10 py-10'>
+    <footer className='mt-12 flex w-full flex-col items-center gap-4 border-t border-link/10 pb-28 pt-10 sm:pb-12'>
       <div className='flex items-center gap-4'>
         {urls.github && (
           <a
@@ -47,7 +47,7 @@ export default function Footer() {
           </a>
         )}
       </div>
-      <p className='font-mono text-xs text-slate-500'>
+      <p className='font-mono text-xs text-muted'>
         © {new Date().getFullYear()} {name} · Built with Next.js
       </p>
     </footer>

@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import Reveal from './Reveal';
 import SectionShell from './SectionShell';
 import ProjectCard from './ProjectCard';
 import DeepDiveCard from './DeepDiveCard';
@@ -17,7 +18,7 @@ export const Projects: React.FC<ProjectProps> = ({ sectionRef }) => {
 
   const deepDiveProjects = projects.filter(
     (project): project is ProjectType & { deepDive: DeepDiveType } =>
-      Boolean(project.deepDive)
+      Boolean(project.deepDive),
   );
   const standardProjects = projects.filter((project) => !project.deepDive);
   const featuredProjects = standardProjects.slice(0, FEATURED_COUNT);
@@ -27,21 +28,29 @@ export const Projects: React.FC<ProjectProps> = ({ sectionRef }) => {
     <SectionShell id='projects' title='Projects' sectionRef={sectionRef}>
       <div className='flex flex-col gap-6'>
         {deepDiveProjects.map((project) => (
-          <DeepDiveCard key={project.id} project={project} />
+          <Reveal key={project.id}>
+            <DeepDiveCard project={project} />
+          </Reveal>
         ))}
 
         {featuredProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} featured />
+          <Reveal key={project.id}>
+            <ProjectCard project={project} featured />
+          </Reveal>
         ))}
 
         {moreProjects.length > 0 && (
           <div className='mt-4'>
-            <h3 className='mb-6 text-center font-display text-xl font-semibold text-slate-200'>
-              More Projects
-            </h3>
+            <Reveal>
+              <h3 className='mb-6 text-center font-display text-xl font-semibold text-fg'>
+                More Projects
+              </h3>
+            </Reveal>
             <div className='grid grid-cols-1 gap-6 md:grid-cols-2'>
               {moreProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
+                <Reveal key={project.id} className='h-full'>
+                  <ProjectCard project={project} />
+                </Reveal>
               ))}
             </div>
           </div>

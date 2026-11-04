@@ -36,7 +36,7 @@ describe('ChatWidget', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Open AI assistant' }));
+    await user.click(screen.getByRole('button', { name: 'Open chatbot' }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Close chat' }));
@@ -47,7 +47,7 @@ describe('ChatWidget', () => {
   it('shows suggested question chips and sends one on click', async () => {
     const user = userEvent.setup();
     render(<ChatWidget />);
-    await user.click(screen.getByRole('button', { name: 'Open AI assistant' }));
+    await user.click(screen.getByRole('button', { name: 'Open chatbot' }));
 
     for (const question of SUGGESTED_QUESTIONS) {
       expect(screen.getByText(question)).toBeInTheDocument();
@@ -62,7 +62,7 @@ describe('ChatWidget', () => {
   it('sends typed input and clears the field', async () => {
     const user = userEvent.setup();
     render(<ChatWidget />);
-    await user.click(screen.getByRole('button', { name: 'Open AI assistant' }));
+    await user.click(screen.getByRole('button', { name: 'Open chatbot' }));
 
     const input = screen.getByLabelText('Chat message');
     await user.type(input, 'Does Rashaun know Python?');
@@ -89,7 +89,7 @@ describe('ChatWidget', () => {
     ];
     const user = userEvent.setup();
     render(<ChatWidget />);
-    await user.click(screen.getByRole('button', { name: 'Open AI assistant' }));
+    await user.click(screen.getByRole('button', { name: 'Open chatbot' }));
 
     expect(
       screen.getByText('What did Rashaun do at iFIT?')

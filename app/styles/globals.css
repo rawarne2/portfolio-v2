@@ -2,8 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Palette: solid fills only (no gradients); soft blue glows on outlines are
+   the one flourish. Values are RGB channels so
+   Tailwind opacity modifiers work (see tailwind.config.ts).
+   Neutrals ~80% of the screen, cobalt ~15% (structure + interaction),
+   signal as a thin accent (CTA outline, heading ticks, active nav, current
+   role, live dots, cursor core) — never a large fill.
+   All blues share hue ~215 (true blue, no purple cast).
+   Contrast on ink: fg ~17:1, muted ~7.7:1, link ~6.9:1, subtle ~3.4:1
+   (decoration only). Cobalt is ~4:1 on ink: fills only, never small text;
+   white on cobalt is ~5:1.
+   Text on signal must be ink (~6.3:1). */
 :root {
-  --aurora-base: #02040a;
+  --color-ink: 9 11 16; /* #090B10 page background */
+  --color-surface: 16 19 26; /* #10131A cards */
+  --color-raised: 23 27 37; /* #171B25 hover, raised */
+  --color-hairline: 37 42 55; /* #252A37 1px borders */
+  --color-subtle: 95 102 119; /* #5F6677 decoration only */
+  --color-muted: 155 162 179; /* #9BA2B3 secondary text */
+  --color-fg: 236 238 243; /* #ECEEF3 body text */
+  --color-cobalt: 10 104 239; /* #0A68EF fills, large shapes */
+  --color-cobalt-deep: 7 82 199; /* #0752C7 pressed, hover */
+  --color-navy: 8 27 64; /* #081B40 tinted surfaces */
+  --color-link: 76 154 255; /* #4C9AFF links, focus, icons */
+  --color-link-soft: 191 218 255; /* #BFDAFF pill + outline-button text */
+  --color-signal: 255 90 54; /* #FF5A36 primary CTA, live dot */
+  --color-signal-hover: 255 125 94; /* #FF7D5E */
+  --color-signal-pressed: 201 61 30; /* #C93D1E */
+
+  color-scheme: dark;
 }
 
 html {
@@ -11,15 +38,20 @@ html {
 }
 
 body {
-  color: theme('colors.slate.200');
-  background: var(--aurora-base);
+  color: rgb(var(--color-fg));
+  background: rgb(var(--color-ink));
   margin: 0;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.35);
-  color: #f0f9ff;
+  background: rgb(var(--color-signal));
+  color: rgb(var(--color-ink));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--color-link));
+  outline-offset: 2px;
 }
 
 ::-webkit-scrollbar {
@@ -27,29 +59,79 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--aurora-base);
+  background: rgb(var(--color-ink));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.35);
+  background: rgb(var(--color-hairline));
   border-radius: 9999px;
-  border: 2px solid var(--aurora-base);
+  border: 2px solid rgb(var(--color-ink));
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(96, 165, 250, 0.55);
+  background: rgb(var(--color-subtle));
 }
 
 @layer components {
-  .glass-panel {
-    @apply rounded-2xl border border-blue-500/20 bg-[rgba(2,6,23,0.6)] backdrop-blur-xl;
+  /* Section panel: translucent surface over the cursor field, hairline blue
+     edge and a soft cobalt glow. */
+  .panel {
+    @apply rounded-2xl border border-link/15 bg-surface/85;
     box-shadow:
-      0 0 40px -10px rgba(59, 130, 246, 0.25),
-      inset 0 1px 0 rgba(148, 163, 184, 0.07);
+      0 0 48px -16px rgb(var(--color-cobalt) / 0.39),
+      inset 0 1px 0 rgb(var(--color-fg) / 0.05);
   }
 
-  .gradient-text {
-    @apply bg-gradient-to-r from-blue-400 via-sky-400 to-cyan-300 bg-clip-text text-transparent;
+  /* Blue-tinted card that sits inside a panel */
+  .card {
+    @apply rounded-xl border border-link/15 bg-navy/30 transition-colors duration-200;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full font-medium transition-[color,background-color,border-color,box-shadow] duration-200 active:translate-y-px;
+  }
+
+  /* Outlined button: glows at rest, brighter on hover */
+  .btn-outline {
+    @apply btn border border-link/40 bg-cobalt/10 text-link-soft hover:border-link/80 hover:bg-cobalt/20 hover:text-fg;
+    box-shadow: 0 0 14px -5px rgb(var(--color-link) / 0.42);
+  }
+  .btn-outline:hover {
+    box-shadow: 0 0 20px -4px rgb(var(--color-link) / 0.56);
+  }
+
+  /* Signal-orange outline: the primary CTA (Resumé, chat send). Orange is
+     used as a thin accent, never a big fill. */
+  .btn-signal {
+    @apply btn border border-signal/60 bg-signal/10 font-semibold text-signal-hover hover:border-signal hover:bg-signal/[0.16] active:border-signal-pressed;
+    box-shadow: 0 0 14px -6px rgb(var(--color-signal) / 0.45);
+  }
+  .btn-signal:hover {
+    box-shadow: 0 0 18px -5px rgb(var(--color-signal) / 0.6);
+  }
+
+  /* Solid cobalt action (Visit) */
+  .btn-cobalt {
+    @apply btn border border-link/40 bg-cobalt font-semibold text-white hover:bg-cobalt-deep;
+    box-shadow: 0 0 16px -5px rgb(var(--color-link) / 0.49);
+  }
+  .btn-cobalt:hover {
+    box-shadow: 0 0 22px -4px rgb(var(--color-link) / 0.63);
+  }
+
+  /* Static tech tag: glowing outline, no hover (it isn't a control) */
+  .pill {
+    @apply inline-flex items-center rounded-full border border-link/30 bg-cobalt/10 font-medium text-link-soft;
+    box-shadow: 0 0 12px -6px rgb(var(--color-link) / 0.63);
+  }
+
+  /* Mono metadata label */
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em];
+  }
+
+  .heading-glow {
+    text-shadow: 0 0 28px rgb(var(--color-link) / 0.24);
   }
 }
 
@@ -57,94 +139,18 @@ body {
   width: 100%;
 }
 
-/* Aurora background — gradients with alpha falloff (no filter: blur, which
-   tanks GPU performance at viewport scale), transform-only drift animations */
-.aurora-blob {
-  position: absolute;
-  border-radius: 9999px;
-  will-change: transform;
-  transform: translateZ(0);
-}
-
-.aurora-1 {
-  width: 90vmax;
-  height: 90vmax;
-  top: -35%;
-  left: -25%;
-  background: radial-gradient(closest-side, rgba(49, 46, 129, 0.6), transparent 70%);
-  animation: aurora-drift-1 38s ease-in-out infinite alternate;
-}
-
-.aurora-2 {
-  width: 80vmax;
-  height: 80vmax;
-  top: -10%;
-  right: -30%;
-  background: radial-gradient(closest-side, rgba(29, 78, 216, 0.42), transparent 70%);
-  animation: aurora-drift-2 46s ease-in-out infinite alternate;
-}
-
-.aurora-3 {
-  width: 70vmax;
-  height: 70vmax;
-  bottom: -35%;
-  left: 5%;
-  background: radial-gradient(closest-side, rgba(59, 130, 246, 0.3), transparent 70%);
-  animation: aurora-drift-3 52s ease-in-out infinite alternate;
-}
-
-.aurora-4 {
-  width: 50vmax;
-  height: 50vmax;
-  bottom: 10%;
-  right: -10%;
-  background: radial-gradient(closest-side, rgba(34, 211, 238, 0.18), transparent 70%);
-  animation: aurora-drift-4 60s ease-in-out infinite alternate;
-}
-
-@keyframes aurora-drift-1 {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(14vw, 10vh, 0) scale(1.15);
-  }
-}
-
-@keyframes aurora-drift-2 {
-  from {
-    transform: translate3d(0, 0, 0) scale(1.1);
-  }
-  to {
-    transform: translate3d(-12vw, 14vh, 0) scale(0.95);
-  }
-}
-
-@keyframes aurora-drift-3 {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(10vw, -12vh, 0) scale(1.2);
-  }
-}
-
-@keyframes aurora-drift-4 {
-  from {
-    transform: translate3d(0, 0, 0) scale(1.05);
-  }
-  to {
-    transform: translate3d(-14vw, -8vh, 0) scale(0.9);
-  }
+/* Resting grid for CursorField: 1px dots tinted with a token via a mask (no
+   gradients). Tile size is set inline from GRID so canvas and CSS agree. */
+.field-dots {
+  background-color: rgb(var(--color-hairline));
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora-blob {
-    animation: none;
-  }
-
   html {
     scroll-behavior: auto;
   }
 }
-
