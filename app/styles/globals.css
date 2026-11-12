@@ -14,21 +14,36 @@
    white on cobalt is ~5:1.
    Text on signal must be ink (~6.3:1). */
 :root {
-  --color-ink: 9 11 16; /* #090B10 page background */
-  --color-surface: 16 19 26; /* #10131A cards */
-  --color-raised: 23 27 37; /* #171B25 hover, raised */
-  --color-hairline: 37 42 55; /* #252A37 1px borders */
-  --color-subtle: 95 102 119; /* #5F6677 decoration only */
-  --color-muted: 155 162 179; /* #9BA2B3 secondary text */
-  --color-fg: 236 238 243; /* #ECEEF3 body text */
-  --color-cobalt: 10 104 239; /* #0A68EF fills, large shapes */
-  --color-cobalt-deep: 7 82 199; /* #0752C7 pressed, hover */
-  --color-navy: 8 27 64; /* #081B40 tinted surfaces */
-  --color-link: 76 154 255; /* #4C9AFF links, focus, icons */
-  --color-link-soft: 191 218 255; /* #BFDAFF pill + outline-button text */
-  --color-signal: 255 90 54; /* #FF5A36 primary CTA, live dot */
-  --color-signal-hover: 255 125 94; /* #FF7D5E */
-  --color-signal-pressed: 201 61 30; /* #C93D1E */
+  --color-ink: 9 11 16;
+  /* #090B10 page background */
+  --color-surface: 16 19 26;
+  /* #10131A cards */
+  --color-raised: 23 27 37;
+  /* #171B25 hover, raised */
+  --color-hairline: 37 42 55;
+  /* #252A37 1px borders */
+  --color-subtle: 95 102 119;
+  /* #5F6677 decoration only */
+  --color-muted: 155 162 179;
+  /* #9BA2B3 secondary text */
+  --color-fg: 236 238 243;
+  /* #ECEEF3 body text */
+  --color-cobalt: 10 104 239;
+  /* #0A68EF fills, large shapes */
+  --color-cobalt-deep: 7 82 199;
+  /* #0752C7 pressed, hover */
+  --color-navy: 8 27 64;
+  /* #081B40 tinted surfaces */
+  --color-link: 76 154 255;
+  /* #4C9AFF links, focus, icons */
+  --color-link-soft: 191 218 255;
+  /* #BFDAFF pill + outline-button text */
+  --color-signal: 255 90 54;
+  /* #FF5A36 primary CTA, live dot */
+  --color-signal-hover: 255 125 94;
+  /* #FF7D5E */
+  --color-signal-pressed: 201 61 30;
+  /* #C93D1E */
 
   color-scheme: dark;
 }
@@ -73,6 +88,7 @@ body {
 }
 
 @layer components {
+
   /* Section panel: translucent surface over the cursor field, hairline blue
      edge and a soft cobalt glow. */
   .panel {
@@ -96,6 +112,7 @@ body {
     @apply btn border border-link/40 bg-cobalt/10 text-link-soft hover:border-link/80 hover:bg-cobalt/20 hover:text-fg;
     box-shadow: 0 0 14px -5px rgb(var(--color-link) / 0.42);
   }
+
   .btn-outline:hover {
     box-shadow: 0 0 20px -4px rgb(var(--color-link) / 0.56);
   }
@@ -106,6 +123,7 @@ body {
     @apply btn border border-signal/60 bg-signal/10 font-semibold text-signal-hover hover:border-signal hover:bg-signal/[0.16] active:border-signal-pressed;
     box-shadow: 0 0 14px -6px rgb(var(--color-signal) / 0.45);
   }
+
   .btn-signal:hover {
     box-shadow: 0 0 18px -5px rgb(var(--color-signal) / 0.6);
   }
@@ -115,6 +133,7 @@ body {
     @apply btn border border-link/40 bg-cobalt font-semibold text-white hover:bg-cobalt-deep;
     box-shadow: 0 0 16px -5px rgb(var(--color-link) / 0.49);
   }
+
   .btn-cobalt:hover {
     box-shadow: 0 0 22px -4px rgb(var(--color-link) / 0.63);
   }
@@ -137,6 +156,7 @@ body {
 
 .section {
   width: 100%;
+  min-width: 0;
 }
 
 /* Resting grid for CursorField: 1px dots tinted with a token via a mask (no

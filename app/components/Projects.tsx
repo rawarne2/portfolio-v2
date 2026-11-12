@@ -26,15 +26,15 @@ export const Projects: React.FC<ProjectProps> = ({ sectionRef }) => {
 
   return (
     <SectionShell id='projects' title='Projects' sectionRef={sectionRef}>
-      <div className='flex flex-col gap-6'>
+      <div className='flex min-w-0 flex-col gap-6'>
         {deepDiveProjects.map((project) => (
-          <Reveal key={project.id}>
+          <Reveal key={project.id} className='min-w-0'>
             <DeepDiveCard project={project} />
           </Reveal>
         ))}
 
         {featuredProjects.map((project) => (
-          <Reveal key={project.id}>
+          <Reveal key={project.id} className='min-w-0'>
             <ProjectCard project={project} featured />
           </Reveal>
         ))}

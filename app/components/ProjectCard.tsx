@@ -1,10 +1,11 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import TechPill from './TechPill';
+import { cn } from '../lib/cn';
 import { ProjectType } from '../lib/schema';
 
 // arrow nudges toward the corner on hover: says "opens elsewhere"
@@ -55,26 +56,147 @@ export const ProjectLinks: React.FC<{ project: ProjectType }> = ({
   </div>
 );
 
+const imageFrameClass =
+  'relative aspect-[4/5] max-w-56 overflow-hidden rounded-xl border border-link/20 bg-ink shadow-lg shadow-black/40 transition-[border-color,box-shadow] duration-300 hover:border-link/50 hover:shadow-[0_0_28px_-8px_rgb(var(--color-link)/0.42)] md:h-72';
+
 export const ProjectImages: React.FC<{ project: ProjectType }> = ({
   project,
 }) => {
-  if (project.images.length === 0) return null;
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const scrollFrame = useRef(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const images = project.images.slice(0, 3);
+  const carousel = images.length > 1;
+
+  useEffect(() => {
+    if (!carousel) return;
+    const media = window.matchMedia('(min-width: 768px)');
+    const reset = () => {
+      if (!media.matches || !scrollerRef.current) return;
+      scrollerRef.current.scrollLeft = 0;
+      setActiveIndex(0);
+    };
+    media.addEventListener('change', reset);
+    return () => {
+      media.removeEventListener('change', reset);
+      cancelAnimationFrame(scrollFrame.current);
+    };
+  }, [carousel]);
+
+  if (images.length === 0) return null;
+
+  const syncActiveIndex = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const slides = el.querySelectorAll<HTMLElement>('[data-slide]');
+    let closest = 0;
+    let best = Infinity;
+    slides.forEach((slide, index) => {
+      const distance = Math.abs(slide.offsetLeft - el.scrollLeft);
+      if (distance < best) {
+        best = distance;
+        closest = index;
+      }
+    });
+    setActiveIndex((current) => (current === closest ? current : closest));
+  };
+
+  const scrollToIndex = (index: number) => {
+    const el = scrollerRef.current;
+    const slide = el?.querySelectorAll<HTMLElement>('[data-slide]')[index];
+    if (!el || !slide) return;
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    el.scrollTo({
+      left: slide.offsetLeft,
+      behavior: reduced ? 'auto' : 'smooth',
+    });
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const delta = event.key === 'ArrowRight' ? 1 : -1;
+    scrollToIndex(
+      Math.min(images.length - 1, Math.max(0, activeIndex + delta)),
+    );
+  };
+
   return (
-    <div className='flex flex-col items-center justify-center gap-6 py-4 sm:flex-row sm:gap-5'>
-      {project.images.slice(0, 3).map((img, index) => (
-        <div
-          key={index}
-          className='relative aspect-[4/5] h-72 max-w-56 overflow-hidden rounded-xl border border-link/20 bg-ink shadow-lg shadow-black/40 transition-[border-color,box-shadow] duration-300 hover:border-link/50 hover:shadow-[0_0_28px_-8px_rgb(var(--color-link)/0.42)]'
-        >
-          <Image
-            unoptimized={true}
-            src={img}
-            alt={`${project.title} screenshot ${index + 1}`}
-            className='object-cover'
-            fill
+    <div className='py-4'>
+      <div
+        ref={scrollerRef}
+        onScroll={
+          carousel
+            ? () => {
+                cancelAnimationFrame(scrollFrame.current);
+                scrollFrame.current = requestAnimationFrame(syncActiveIndex);
+              }
+            : undefined
+        }
+        onKeyDown={carousel ? onKeyDown : undefined}
+        tabIndex={carousel ? 0 : undefined}
+        role={carousel ? 'region' : undefined}
+        aria-roledescription={carousel ? 'carousel' : undefined}
+        aria-label={carousel ? `${project.title} screenshots` : undefined}
+        className={cn(
+          'flex items-center justify-center',
+          carousel
+            ? 'w-full min-w-0 snap-x snap-mandatory justify-start gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:snap-none md:justify-center md:gap-5 md:overflow-visible [&::-webkit-scrollbar]:hidden'
+            : 'gap-6 sm:gap-5',
+        )}
+      >
+        {images.map((img, index) => (
+          <div
+            key={index}
+            data-slide={carousel ? '' : undefined}
+            className={cn(
+              imageFrameClass,
+              carousel
+                ? 'w-[82%] shrink-0 snap-start md:w-auto md:shrink md:snap-align-none'
+                : 'h-72',
+            )}
+          >
+            <Image
+              unoptimized={true}
+              src={img}
+              alt={`${project.title} screenshot ${index + 1}`}
+              className='object-cover'
+              fill
+            />
+          </div>
+        ))}
+        {carousel && (
+          <div
+            aria-hidden
+            className='shrink-0 md:hidden'
+            style={{ width: 'max(18%, calc(100% - 14rem))' }}
           />
+        )}
+      </div>
+      {carousel && (
+        <div className='mt-3 flex items-center justify-center md:hidden'>
+          {images.map((_, index) => (
+            <button
+              key={index}
+              type='button'
+              aria-label={`Show screenshot ${index + 1} of ${images.length}`}
+              aria-current={activeIndex === index ? 'true' : undefined}
+              onClick={() => scrollToIndex(index)}
+              className='flex h-6 w-6 items-center justify-center'
+            >
+              <span
+                aria-hidden
+                className={cn(
+                  'h-1.5 rounded-full transition-[width,background-color] duration-200',
+                  activeIndex === index ? 'w-5 bg-signal' : 'w-1.5 bg-subtle',
+                )}
+              />
+            </button>
+          ))}
         </div>
-      ))}
+      )}
     </div>
   );
 };
